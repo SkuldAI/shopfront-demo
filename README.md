@@ -47,9 +47,11 @@ and the FLOW MAP block at the top of the file lists its steps.
 | `cart/add_item` | `POST /api/cart/items` | Add a product (or more of it), within stock |
 | `cart/remove_item` | `DELETE /api/cart/items/:productId` | Remove a line from the cart |
 | `checkout/checkout` | `POST /api/checkout` | Re-price the cart, reserve stock, compute subtotal + shipping + tax, create a pending order and a payment intent |
-| `orders/list_orders` | `GET /api/orders?page=&limit=` | The customer's orders, newest first |
-| `orders/get_order` | `GET /api/orders/:id` | One of the customer's orders (404 for anyone else's) |
-| `payments/webhook` | `POST /api/payments/webhook` | Verify the provider's HMAC signature, mark the order paid or failed; idempotent on the event id |
+| `orders/list_orders` | `GET /api/orders?page=&limit=&archived=` | The customer's orders, newest first; archived ones only with `archived=true` |
+| `orders/get_order` | `GET /api/orders/:id` | One of the customer's orders, archived or not (404 for anyone else's) |
+| `orders/archive_order` | `POST /api/orders/:id/archive` | Take an order out of the customer's list (`archivedAt`); orders are never deleted |
+| `orders/unarchive_order` | `POST /api/orders/:id/unarchive` | Bring an archived order back into the list |
+| `payments/webhook` | `POST /api/payments/webhook` | Verify the provider's HMAC signature, mark the order paid or failed (an archived order too: a payment that succeeds brings it back into the list); idempotent on the event id |
 
 Also in the server: `health/get_health` (`GET /api/health`).
 
@@ -98,12 +100,12 @@ curl -s -X POST localhost:3000/api/checkout -H 'Authorization: Bearer <token>'
 | Product | `/products/:id` | anyone | one product, quantity, "Add to cart" (reads `products/get_product`) | `.skuld/screens/product.png` |
 | Cart | `/cart` | customer | the lines, the discount code, the cart total (reads `cart/get_cart`) | `.skuld/screens/cart.png` |
 | Checkout | `/checkout` | customer | the order summary with the discount, "Place order" (reads `cart/get_cart`) | `.skuld/screens/checkout.png` |
-| Orders | `/orders` | customer | the customer's orders, newest first (reads `orders/list_orders`) | `.skuld/screens/orders.png` |
-| Order | `/orders/:id` | customer | status, lines, totals and the discount of one order (reads `orders/get_order`) | `.skuld/screens/order.png` |
+| Orders | `/orders` | customer | the customer's orders, newest first, each with "Archive"; `?archived=true` lists the archived ones, each with "Restore" (reads `orders/list_orders`) | `.skuld/screens/orders.png` |
+| Order | `/orders/:id` | customer | status, lines, totals and the discount of one order, "Archive" or "Restore" (reads `orders/get_order`) | `.skuld/screens/order.png` |
 
 The customer screens sit behind `RequireAuth`: a visitor is sent to `/login`. A page reads through
 a hook (`useProducts`, `useProduct`, `useCart`, `useOrders`, `useOrder`) and renders organisms;
-every write is a UI flow under `client/src/flows/` (16 of them), started by a `flows:domain.verb`
+every write is a UI flow under `client/src/flows/` (18 of them), started by a `flows:domain.verb`
 event an organism raises. The client rules are in [client/ARCHITECTURE.md](./client/ARCHITECTURE.md).
 
 ### Discount codes
@@ -145,7 +147,7 @@ in the header comments (Stories v2):
 | Browse products | Visitor | Catalogue → Product → Catalogue | `catalogue/search`, `catalogue/open_product`, `catalogue/continue_shopping` |
 | Buy a product | Customer | Catalogue → Product → Cart → Checkout → Order | `catalogue/buy_product`, `cart/add_item`, `cart/view_cart`, `checkout/go_to_checkout`, `checkout/apply_discount`, `checkout/place_order`; the server flow `payments/webhook` names this story too |
 | Manage the cart | Customer | Cart | `cart/remove_item`, `cart/apply_discount`, `cart/remove_discount` |
-| Track an order | Customer | Orders → Order | `orders/open_order` |
+| Track an order | Customer | Orders → Order | `orders/open_order`, `orders/archive_order`, `orders/unarchive_order` |
 
 The server flows a UI flow calls are never written in a tag: Skuld reads them from the code of the
 actions (`unsafe.server.call('<flow id>')`), and the reads of a page from its hook. Keep the tags
@@ -227,7 +229,7 @@ shopfront-api/
 │   ├── src/infra/        side effects, built once into frozen ports (mongo, models, passwords, hashing, payments, config, clock, …)
 │   ├── src/types/        type-only
 │   └── tests/            jest: actions, lib, infra, flows with fake ports and in-memory shop models, real HTTP on loopback, architecture self-scan
-└── client/               the shop UI: 8 pages, 5 read hooks, 16 UI flows (src/flows) and their actions (src/actions)
+└── client/               the shop UI: 8 pages, 5 read hooks, 18 UI flows (src/flows) and their actions (src/actions)
 ```
 
 The server rules (sealed actions, ports, FLOW MAP headers, zod `input` / `output`) are in

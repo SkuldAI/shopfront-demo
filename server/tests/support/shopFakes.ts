@@ -1,6 +1,6 @@
 /**
  * In-memory stand-ins for the shop's Mongoose models. They implement only the queries and update
- * operators the shop flows use (equality, $gt/$gte/$lt/$in/$regex, dotted array paths; $set with the
+ * operators the shop flows use (equality, $gt/$gte/$lt/$ne/$in/$regex, dotted array paths; $set with the
  * positional `items.$.x`, $inc, $push, $pull, $setOnInsert, upsert), so a flow test can assert
  * on what is stored instead of on mock call shapes. Ids are 24-hex strings.
  */
@@ -31,6 +31,7 @@ function matchesValue(value: unknown, condition: unknown): boolean {
             case '$gt': return (value as any) > (arg as any);
             case '$gte': return (value as any) >= (arg as any);
             case '$lt': return (value as any) < (arg as any);
+            case '$ne': return String(value ?? null) !== String(arg ?? null);
             case '$in': return (arg as unknown[]).map(String).includes(String(value));
             case '$regex': return typeof value === 'string' && new RegExp(arg as string, (condition.$options as string) ?? '').test(value);
             case '$options': return true;

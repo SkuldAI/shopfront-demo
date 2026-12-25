@@ -13,6 +13,9 @@
  * ║    • attachProductAvailability  per line: can it be bought again?        ║
  * ║    • formatOrder                shaped by the `output` schema            ║
  * ║                                                                          ║
+ * ║  An archived order is still answered here, marked by `archivedAt`: only  ║
+ * ║  the default list of orders/list_orders leaves it out.                   ║
+ * ║                                                                          ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 import { z } from 'zod';
@@ -55,6 +58,8 @@ export const output = z.object({
     paymentIntentId: z.string().nullable(),
     paidAt: z.string().nullable(),
     createdAt: z.string(),
+    // When the customer archived the order; null while it is in their list.
+    archivedAt: z.string().nullable(),
 });
 
 export default [

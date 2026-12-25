@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
 import { OrderList } from '@/components/organisms/orders/OrderList';
 import { AppShell } from '@/components/templates/AppShell';
 import { useOrders } from '@/hooks/useOrders';
 
 /**
- * Lists the customer's orders, newest first.
+ * Lists the customer's orders, newest first; with `?archived=true`, the orders they archived.
  *
  * @story Track an order
  * @actor Customer
@@ -12,11 +13,13 @@ import { useOrders } from '@/hooks/useOrders';
  */
 export default function Orders() {
   const { t } = useTranslation();
-  const orders = useOrders();
+  const [search] = useSearchParams();
+  const archived = search.get('archived') === 'true';
+  const orders = useOrders(archived);
 
   return (
-    <AppShell title={t('orders.title')}>
-      <OrderList orders={orders} />
+    <AppShell title={t(archived ? 'orders.archivedTitle' : 'orders.title')}>
+      <OrderList orders={orders} archived={archived} />
     </AppShell>
   );
 }

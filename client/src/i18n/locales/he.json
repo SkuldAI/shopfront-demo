@@ -131,6 +131,23 @@
     "viewOrderOf": "צפייה בהזמנה מתאריך {{date}}",
     "noLongerSold": "כבר לא נמכר",
     "discountApplied": "קוד ההנחה {{code}} הוריד {{amount}} מההזמנה הזו.",
+    "archivedTitle": "הזמנות בארכיון",
+    "archive": "לארכיון",
+    "archiveOrderOf": "העברת ההזמנה מתאריך {{date}} לארכיון",
+    "restore": "שחזור",
+    "restoreOrderOf": "שחזור ההזמנה מתאריך {{date}}",
+    "archivedBadge": "בארכיון",
+    "archivedHint": "ההזמנה הזו בארכיון: היא לא מופיעה ברשימת ההזמנות שלכם.",
+    "archived": "ההזמנה הועברה לארכיון",
+    "restored": "ההזמנה הוחזרה לרשימה",
+    "showArchived": "הזמנות בארכיון",
+    "backToOrders": "חזרה להזמנות שלכם",
+    "emptyArchived": "אין הזמנות בארכיון",
+    "emptyArchivedDescription": "הזמנות שתעבירו לארכיון יופיעו כאן.",
+    "errors": {
+      "notFound": "ההזמנה לא נמצאה",
+      "failed": "לא הצלחנו לעדכן את ההזמנה. נסו שוב."
+    },
     "status": {
       "pending": "ממתינה לתשלום",
       "paid": "שולמה",

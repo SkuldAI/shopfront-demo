@@ -37,11 +37,13 @@ const calls = sourceFiles(SRC).flatMap((file) => {
 describe('server contract', () => {
   it('finds the server calls in src/: one server flow per action that talks to the server', () => {
     expect([...new Set(calls.map((c) => c.flowId))].sort()).toEqual([
-      'auth/login', 'auth/signup', 'cart/add_item', 'cart/get_cart', 'cart/remove_item', 'checkout/checkout', 'products/list_products',
+      'auth/login', 'auth/signup', 'cart/add_item', 'cart/get_cart', 'cart/remove_item', 'checkout/checkout',
+      'orders/archive_order', 'orders/unarchive_order', 'products/list_products',
     ]);
     expect(calls.map((c) => c.file).sort()).toEqual([
       'actions/auth/signInOnServer.ts', 'actions/auth/signUpOnServer.ts', 'actions/cart/addItemOnServer.ts', 'actions/cart/previewDiscountOnServer.ts',
       'actions/cart/removeItemOnServer.ts', 'actions/catalogue/searchProductsOnServer.ts', 'actions/checkout/placeOrderOnServer.ts',
+      'actions/orders/archiveOrderOnServer.ts', 'actions/orders/unarchiveOrderOnServer.ts',
     ]);
   });
 
