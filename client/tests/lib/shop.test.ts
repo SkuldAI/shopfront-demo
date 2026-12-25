@@ -106,5 +106,8 @@ describe('lib/queryKeys', () => {
     for (const key of [queryKeys.products.list('tea'), queryKeys.products.detail('p1')]) expect(key.slice(0, queryKeys.products.all.length)).toEqual([...queryKeys.products.all]);
     for (const key of [queryKeys.orders.list(), queryKeys.orders.detail('o1')]) expect(key.slice(0, queryKeys.orders.all.length)).toEqual([...queryKeys.orders.all]);
     expect(queryKeys.products.list('tea')).not.toEqual(queryKeys.products.list(''));
+    // The archived orders are another cache entry under the same prefix: one invalidation refreshes both lists.
+    expect(queryKeys.orders.list(true)).not.toEqual(queryKeys.orders.list());
+    expect(queryKeys.orders.list(true).slice(0, queryKeys.orders.all.length)).toEqual([...queryKeys.orders.all]);
   });
 });

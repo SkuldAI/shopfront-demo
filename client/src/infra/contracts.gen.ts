@@ -144,6 +144,17 @@ export interface ServerFlows {
     input: unknown;
     output: unknown;
   };
+  'orders/archive_order': {
+    method: 'POST';
+    path: 'orders/:id/archive';
+    input: {
+      id: string;
+    };
+    output: {
+      _id: string;
+      archivedAt: string;
+    };
+  };
   'orders/get_order': {
     method: 'GET';
     path: 'orders/:id';
@@ -173,6 +184,7 @@ export interface ServerFlows {
       paymentIntentId: string | null;
       paidAt: string | null;
       createdAt: string;
+      archivedAt: string | null;
     };
   };
   'orders/list_orders': {
@@ -181,6 +193,7 @@ export interface ServerFlows {
     input: {
       page?: number;
       limit?: number;
+      archived?: "true" | "false";
     };
     output: {
       items: {
@@ -201,11 +214,23 @@ export interface ServerFlows {
         paymentIntentId: string | null;
         paidAt: string | null;
         createdAt: string;
+        archivedAt: string | null;
       }[];
       page: number;
       limit: number;
       total: number;
       pages: number;
+    };
+  };
+  'orders/unarchive_order': {
+    method: 'POST';
+    path: 'orders/:id/unarchive';
+    input: {
+      id: string;
+    };
+    output: {
+      _id: string;
+      archivedAt: null;
     };
   };
   'payments/webhook': {
@@ -282,8 +307,10 @@ export const serverRoutes: { readonly [K in ServerFlowId]: { readonly method: Se
   'cart/remove_item': { method: 'DELETE', path: 'cart/items/:productId' },
   'checkout/checkout': { method: 'POST', path: 'checkout' },
   'health/get_health': { method: 'GET', path: 'health' },
+  'orders/archive_order': { method: 'POST', path: 'orders/:id/archive' },
   'orders/get_order': { method: 'GET', path: 'orders/:id' },
   'orders/list_orders': { method: 'GET', path: 'orders' },
+  'orders/unarchive_order': { method: 'POST', path: 'orders/:id/unarchive' },
   'payments/webhook': { method: 'POST', path: 'payments/webhook' },
   'products/get_product': { method: 'GET', path: 'products/:id' },
   'products/list_products': { method: 'GET', path: 'products' },

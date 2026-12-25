@@ -15,13 +15,13 @@ describe('flows registration', () => {
   it('registers every flow file under its path, with structured cloning between actions', async () => {
     const fakes = fakePorts();
     const { runtime } = startRuntime(fakes);
-    // The app's own flows: sixteen files, none of them route-scoped.
+    // The app's own flows: eighteen files, none of them route-scoped.
     expect(Object.keys(flowModules).map((key) => key.replace('/src/flows/', '').replace('.ts', '')).sort()).toEqual([
       'auth/sign_in', 'auth/sign_out', 'auth/sign_up',
       'cart/add_item', 'cart/apply_discount', 'cart/remove_discount', 'cart/remove_item', 'cart/view_cart',
       'catalogue/buy_product', 'catalogue/continue_shopping', 'catalogue/open_product', 'catalogue/search',
       'checkout/apply_discount', 'checkout/go_to_checkout', 'checkout/place_order',
-      'orders/open_order',
+      'orders/archive_order', 'orders/open_order', 'orders/unarchive_order',
     ]);
     expect(ROUTE_SCOPED).toEqual([]);
 

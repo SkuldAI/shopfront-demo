@@ -19,7 +19,8 @@ export const queryKeys = {
   },
   orders: {
     all: ['orders'] as const,
-    list: () => [...queryKeys.orders.all, 'list'] as const,
+    /** The customer's list (`archived` false) and their archived orders are two cache entries. */
+    list: (archived = false) => [...queryKeys.orders.all, 'list', archived ? 'archived' : 'current'] as const,
     detail: (id: string) => [...queryKeys.orders.all, 'detail', id] as const,
   },
 } as const;

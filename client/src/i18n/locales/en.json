@@ -131,6 +131,23 @@
     "viewOrderOf": "View the order of {{date}}",
     "noLongerSold": "No longer sold",
     "discountApplied": "Discount code {{code}} took {{amount}} off this order.",
+    "archivedTitle": "Archived orders",
+    "archive": "Archive",
+    "archiveOrderOf": "Archive the order of {{date}}",
+    "restore": "Restore",
+    "restoreOrderOf": "Restore the order of {{date}}",
+    "archivedBadge": "Archived",
+    "archivedHint": "This order is archived: it is not in your list of orders.",
+    "archived": "Order archived",
+    "restored": "Order restored to your list",
+    "showArchived": "Archived orders",
+    "backToOrders": "Back to your orders",
+    "emptyArchived": "No archived orders",
+    "emptyArchivedDescription": "Orders you archive appear here.",
+    "errors": {
+      "notFound": "That order could not be found",
+      "failed": "The order could not be updated. Please try again."
+    },
     "status": {
       "pending": "Awaiting payment",
       "paid": "Paid",

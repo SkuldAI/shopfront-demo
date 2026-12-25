@@ -19,6 +19,12 @@
  * ║  PAYMENTS_WEBHOOK_SECRET, read only in infra/config. Idempotent on the   ║
  * ║  event id, and an order only moves out of 'pending' once.                ║
  * ║                                                                          ║
+ * ║  An archived order is handled on purpose: archiving only hides an order, ║
+ * ║  so a late event still settles it (the money and the reserved stock must ║
+ * ║  stay true). A payment that succeeds also clears `archivedAt`, so the    ║
+ * ║  customer sees the order they were charged for; a failure leaves it      ║
+ * ║  archived. Both are logged.                                              ║
+ * ║                                                                          ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  *
  * @story Buy a product
@@ -124,7 +130,10 @@ async function claimEvent(data: { event: PaymentEventInput }, unsafe: Pick<Unsaf
     return { ...data, duplicate: !!previous?.processedAt };
 }
 
-/** Each update only matches an order still 'pending', so a concurrent replay cannot apply twice. */
+/**
+ * Each update only matches an order still 'pending', so a concurrent replay cannot apply twice.
+ * The order is read as it was BEFORE the update (`new: false`): that is how an archived one is told.
+ */
 async function applyPaymentEvent(
     data: { event: PaymentEventInput; duplicate: boolean },
     unsafe: Pick<Unsafe, 'models' | 'clock' | 'log'>,
@@ -135,16 +144,23 @@ async function applyPaymentEvent(
     const update = type === PAYMENT_SUCCEEDED
         ? { status: 'paid', paidAt: unsafe.clock.date() }
         : { status: 'failed', failureReason: payment.failureReason ?? 'payment failed' };
+    const restore = type === PAYMENT_SUCCEEDED ? { archivedAt: null } : {};
 
     const order = await unsafe.models.Order.findOneAndUpdate(
         { paymentIntentId: payment.paymentIntentId, status: 'pending' },
-        { $set: update },
-        { new: true },
+        { $set: { ...update, ...restore } },
+        { new: false },
     );
 
     if (!order) {
         unsafe.log.warn('payment event matched no pending order', { eventId: data.event.id, type });
-    } else if (type === PAYMENT_FAILED) {
+        return data;
+    }
+
+    if (order.archivedAt) {
+        unsafe.log.info('payment event settled an archived order', { eventId: data.event.id, type, restored: type === PAYMENT_SUCCEEDED });
+    }
+    if (type === PAYMENT_FAILED) {
         await releaseStock(order, unsafe.models);
     }
 

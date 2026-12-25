@@ -15,7 +15,7 @@ Pinned versions (exact, see `package.json`): `@skuldai/flows` `4.0.0`,
 
 ## 1. The model in one screen
 
-The shop UI has sixteen UI flows (`src/flows/`: auth, catalogue, cart, checkout, orders) and their
+The shop UI has eighteen UI flows (`src/flows/`: auth, catalogue, cart, checkout, orders) and their
 actions (`src/actions/`). The examples in this file use an "add to cart" button to show the shape:
 the real flow is `src/flows/cart/add_item.ts`; the snippets here are shortened and also show a fact
 (`cart.item-added`), which the app does not announce. Two fixture flows with that fact run in the

@@ -66,5 +66,7 @@ export function toOrderResponse(order: IOrder): OrderResponse {
         paymentIntentId: order.paymentIntentId ?? null,
         paidAt: order.paidAt ? iso(order.paidAt) : null,
         createdAt: iso(order.createdAt),
+        // Orders stored before archiving have no such field.
+        archivedAt: order.archivedAt ? iso(order.archivedAt) : null,
     };
 }

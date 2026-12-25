@@ -36,7 +36,9 @@ const SAMPLES: { [K in keyof UiEvents]: UiEvents[K] } = {
   'checkout.apply-discount': { code: 'WELCOME10' },
   'checkout.place-order': { discountCode: 'WELCOME10' },
   'checkout.start': {},
+  'orders.archive-order': { orderId: 'o1' },
   'orders.open-order': { orderId: 'o1' },
+  'orders.unarchive-order': { orderId: 'o1' },
 };
 
 function sourceFiles(dir: string): string[] {
@@ -63,7 +65,7 @@ describe('event contract', () => {
   it('finds the emits in src/: every command an organism raises', () => {
     expect([...new Set(emitted.map((e) => e.event))].sort()).toEqual(['auth.sign-in', 'auth.sign-out', 'auth.sign-up', 'cart.add-item', 'cart.apply-discount', 'cart.remove-discount', 'cart.remove-item', 'cart.view',
       'catalogue.buy-product', 'catalogue.continue-shopping', 'catalogue.open-product', 'catalogue.search',
-      'checkout.apply-discount', 'checkout.place-order', 'checkout.start', 'orders.open-order']);
+      'checkout.apply-discount', 'checkout.place-order', 'checkout.start', 'orders.archive-order', 'orders.open-order', 'orders.unarchive-order']);
     // Commands come from organisms only; no flow announces a fact yet.
     expect([...new Set(emitted.map((e) => e.file.split('/').slice(0, 2).join('/')))]).toEqual(['components/organisms']);
   });
@@ -105,11 +107,14 @@ describe('event contract', () => {
   it('commands are dropped while running, reactions to facts take the latest', () => {
     const concurrency = Object.fromEntries(Object.values(flows).flatMap((m) => (m.triggers ?? []).map((t) => [t.event, t.concurrency])));
     // Every command is `drop` (a double click acts once), but for: a search and a discount
-    // preview, where the newest input wins (`latest`), and removing cart lines, where every
-    // click counts (`queue`).
-    const others = { 'catalogue.search': 'latest', 'cart.apply-discount': 'latest', 'checkout.apply-discount': 'latest', 'cart.remove-item': 'queue' };
+    // preview, where the newest input wins (`latest`), and removing cart lines or archiving and
+    // restoring orders, where every click counts (`queue`).
+    const others = {
+      'catalogue.search': 'latest', 'cart.apply-discount': 'latest', 'checkout.apply-discount': 'latest', 'cart.remove-item': 'queue',
+      'orders.archive-order': 'queue', 'orders.unarchive-order': 'queue',
+    };
     expect(concurrency).toEqual({ ...Object.fromEntries(Object.keys(uiEventFlows).map((event) => [event, 'drop'])), ...others });
-    expect(Object.keys(concurrency)).toHaveLength(16);
+    expect(Object.keys(concurrency)).toHaveLength(18);
     // The fixture flows show the convention for a fact: its reaction takes the latest.
     expect([addItemFlow.triggers[0]!.concurrency, showAddedFlow.triggers[0]!.concurrency]).toEqual(['drop', 'latest']);
   });

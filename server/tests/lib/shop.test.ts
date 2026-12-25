@@ -84,5 +84,8 @@ describe('lib/shopResponse', () => {
     it('serializes order dates as ISO strings', () => {
         const order = { _id: oid('4'.repeat(24)), status: 'paid', lines: [], subtotalCents: 0, shippingCents: 0, taxCents: 0, totalCents: 0, currency: 'USD', paymentIntentId: 'pi_1', paidAt: NOW, createdAt: NOW } as any;
         expect(toOrderResponse(order)).toMatchObject({ paidAt: NOW.toISOString(), createdAt: NOW.toISOString() });
+        // An order stored before archiving has no `archivedAt`: it is not archived.
+        expect(toOrderResponse(order).archivedAt).toBeNull();
+        expect(toOrderResponse({ ...order, archivedAt: NOW }).archivedAt).toBe(NOW.toISOString());
     });
 });

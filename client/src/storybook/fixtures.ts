@@ -71,6 +71,7 @@ export const order = (overrides: Partial<Order> = {}): Order => ({
   paymentIntentId: 'pi_1',
   paidAt: '2030-01-10T12:05:00.000Z',
   createdAt: '2030-01-10T12:00:00.000Z',
+  archivedAt: null,
   ...overrides,
 });
 
@@ -86,6 +87,7 @@ export const orderSummary = (overrides: Partial<OrderSummary> = {}): OrderSummar
   paymentIntentId: 'pi_1',
   paidAt: '2030-01-10T12:05:00.000Z',
   createdAt: '2030-01-10T12:00:00.000Z',
+  archivedAt: null,
   ...overrides,
 });
 

@@ -60,8 +60,16 @@ export interface UiEvents {
   };
   /** checkout/go_to_checkout */
   'checkout.start': Record<string, never>;
+  /** orders/archive_order */
+  'orders.archive-order': {
+    orderId: string;
+  };
   /** orders/open_order */
   'orders.open-order': {
+    orderId: string;
+  };
+  /** orders/unarchive_order */
+  'orders.unarchive-order': {
     orderId: string;
   };
 }
@@ -85,7 +93,9 @@ export const uiEventFlows: { readonly [K in UiEventName]: readonly string[] } = 
   'checkout.apply-discount': ['checkout/apply_discount'],
   'checkout.place-order': ['checkout/place_order'],
   'checkout.start': ['checkout/go_to_checkout'],
+  'orders.archive-order': ['orders/archive_order'],
   'orders.open-order': ['orders/open_order'],
+  'orders.unarchive-order': ['orders/unarchive_order'],
 };
 
 // Types `document.addEventListener('flows:<domain>.<verb>', (e) => e.detail)`: one `flows:<name>` entry per event.

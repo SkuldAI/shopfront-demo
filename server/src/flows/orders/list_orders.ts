@@ -3,7 +3,7 @@
  * ║  ORDERS/LIST_ORDERS.TS                                       — FLOW MAP  ║
  * ╠══════════════════════════════════════════════════════════════════════════╣
  * ║                                                                          ║
- * ║  GET /api/orders?page=1&limit=20                                         ║
+ * ║  GET /api/orders?page=1&limit=20&archived=false                          ║
  * ║                                (Authorization: Bearer <session token>)   ║
  * ║                                                                          ║
  * ║  ACTIONS:                                                                ║
@@ -11,6 +11,9 @@
  * ║    • parseOrderQuery        query string → data.input via `input`        ║
  * ║    • queryOrders            the customer's orders, newest first, paged   ║
  * ║    • formatOrders           one page, shaped by the `output` schema      ║
+ * ║                                                                          ║
+ * ║  Archived orders are left out by default; `?archived=true` lists only    ║
+ * ║  those. The total and the pages count the same side as the items.        ║
  * ║                                                                          ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
@@ -29,6 +32,8 @@ export const triggers = [{ type: 'http', method: 'GET', path: 'orders' }];
 export const input = z.object({
     page: z.coerce.number().int().min(1).default(1),
     limit: z.coerce.number().int().min(1).max(MAX_PAGE_LIMIT).default(DEFAULT_PAGE_LIMIT),
+    // A query string has no booleans: 'true' lists the archived orders, 'false' (the default) the others.
+    archived: z.enum(['true', 'false']).default('false'),
 });
 
 // The order shape is repeated in checkout/checkout and orders/get_order on purpose: flows never import each other.
@@ -50,6 +55,7 @@ const order = z.object({
     paymentIntentId: z.string().nullable(),
     paidAt: z.string().nullable(),
     createdAt: z.string(),
+    archivedAt: z.string().nullable(),
 });
 
 export const output = z.object({
@@ -75,7 +81,8 @@ function parseOrderQuery(data: { query?: Record<string, string> }) {
 
 async function queryOrders(data: { customer: CustomerResponse; input: OrderQuery }, unsafe: Pick<Unsafe, 'models'>) {
     const { page, limit } = data.input;
-    const filter = { customerId: data.customer._id };
+    // `archivedAt: null` also matches the orders stored before archiving, which have no such field.
+    const filter = { customerId: data.customer._id, archivedAt: data.input.archived === 'true' ? { $ne: null } : null };
 
     const [documents, total] = await Promise.all([
         unsafe.models.Order.find(filter).sort({ createdAt: -1 }).skip(skipFor(page, limit)).limit(limit),

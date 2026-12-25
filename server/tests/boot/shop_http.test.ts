@@ -39,7 +39,7 @@ describe('shop API over HTTP', () => {
         expect(routes).toEqual(expect.arrayContaining([
             'POST /api/auth/signup', 'POST /api/auth/login', 'GET /api/products', 'GET /api/products/:id',
             'GET /api/cart', 'POST /api/cart/items', 'DELETE /api/cart/items/:productId', 'POST /api/checkout',
-            'GET /api/orders', 'GET /api/orders/:id', 'POST /api/payments/webhook',
+            'GET /api/orders', 'GET /api/orders/:id', 'POST /api/orders/:id/archive', 'POST /api/orders/:id/unarchive', 'POST /api/payments/webhook',
         ]));
     });
 

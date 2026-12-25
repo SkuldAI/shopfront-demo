@@ -75,7 +75,7 @@ describe('event contract coverage', () => {
   it('every command an organism raises is exercised by a story', () => {
     const names = new Set<string>(emitted.map((event) => event.name));
     expect([...names].sort()).toEqual(Object.keys(uiEventFlows).sort());
-    expect(names.size).toBe(16);
+    expect(names.size).toBe(18);
   });
 
   it('a detail the flow would reject fails the contract', () => {

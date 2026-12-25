@@ -29,6 +29,8 @@ export interface IOrder extends Document {
     paymentIntentId: string | null;
     paidAt: Date | null;
     failureReason: string | null;
+    /** When the customer archived the order (it leaves their default list), or null. Orders are never deleted. */
+    archivedAt: Date | null;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -65,6 +67,8 @@ export interface OrderResponse {
     paymentIntentId: string | null;
     paidAt: string | null;
     createdAt: string;
+    /** ISO date the customer archived the order, or null while it is in their list. */
+    archivedAt: string | null;
 }
 
 /** What the `payments` port answers when checkout asks for a payment intent. */

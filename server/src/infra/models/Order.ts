@@ -32,6 +32,7 @@ export function buildOrderModel(mongoose: typeof import('mongoose')): mongoose.M
         paymentIntentId: { type: String, default: null },
         paidAt: { type: Date, default: null },
         failureReason: { type: String, default: null },
+        archivedAt: { type: Date, default: null },
     }, { timestamps: true });
 
     // A customer's newest orders first; the webhook finds an order by its payment intent.

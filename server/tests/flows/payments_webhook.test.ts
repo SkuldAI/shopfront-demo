@@ -92,6 +92,36 @@ describe('payments/webhook', () => {
         expect(mug.stock).toBe(3);
     });
 
+    it('settles an archived order that a late payment reaches, and brings it back into the customer\'s list', async () => {
+        const { order, ports, deliver } = build();
+        (order as any).archivedAt = NOW;
+
+        const out = await deliver(succeeded());
+
+        expect(out.response.result).toEqual({ received: true, duplicate: false });
+        expect(order.status).not.toBe('pending');
+        expect((order as any).archivedAt).toBeNull();
+        expect(ports.log.info).toHaveBeenCalledWith('payment event settled an archived order', { eventId: 'evt_1', type: 'payment_intent.succeeded', restored: true });
+    });
+
+    it('a late failure on an archived order still puts the stock back, and the order stays archived', async () => {
+        const { mug, order, ports, deliver } = build();
+        (order as any).archivedAt = NOW;
+
+        await deliver(failed());
+
+        expect(order).toMatchObject({ status: 'failed', failureReason: 'card declined' });
+        expect(mug.stock).toBe(5);
+        expect(new Date((order as any).archivedAt).toISOString()).toBe(NOW.toISOString());
+        expect(ports.log.info).toHaveBeenCalledWith('payment event settled an archived order', { eventId: 'evt_2', type: 'payment_intent.payment_failed', restored: false });
+    });
+
+    it('says nothing about archiving for an order that is not archived', async () => {
+        const { ports, deliver } = build();
+        await deliver(succeeded());
+        expect(ports.log.info).not.toHaveBeenCalledWith('payment event settled an archived order', expect.anything());
+    });
+
     it('acknowledges other event types without touching orders, and answers 400 for a malformed event', async () => {
         const { order, deliver } = build();
         const out = await deliver({ id: 'evt_3', type: 'charge.refund.updated', data: { paymentIntentId: 'pi_1' } });
