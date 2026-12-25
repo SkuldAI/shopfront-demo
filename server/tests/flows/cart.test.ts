@@ -69,6 +69,45 @@ describe('cart/add_item', () => {
         await expect(add({ productId: tote._id, quantity: 0 })).rejects.toMatchObject({ status: 400, description: expect.stringMatching(/quantity/) });
         await expect(add({ productId: newId() })).rejects.toMatchObject({ status: 404 });
     });
+
+    it('answers 400 when the cart would hold more than 50 units, and leaves the cart as it was', async () => {
+        const { add, get, shop } = build();
+        const [lamp, rug, vase] = ['Desk lamp', 'Wool rug', 'Glass vase'].map((name) => shop.addProduct({ name, priceCents: 1000, stock: 40 }));
+        await add({ productId: lamp._id, quantity: 20 });
+        await add({ productId: rug._id, quantity: 20 });
+        await add({ productId: vase._id, quantity: 5 });
+        const before = (await get()).response.result;
+
+        // 45 in the cart: 6 more of a line that is under its own limit would make 51.
+        await expect(add({ productId: vase._id, quantity: 6 })).rejects.toMatchObject({ status: 400, description: 'a cart holds at most 50 items' });
+
+        expect(before.itemCount).toBe(45);
+        expect((await get()).response.result).toEqual(before);
+    });
+
+    it('accepts a cart that lands exactly on 50 units, then refuses one more of any product', async () => {
+        const { add, get, shop, mug } = build();
+        const [lamp, rug, vase] = ['Desk lamp', 'Wool rug', 'Glass vase'].map((name) => shop.addProduct({ name, priceCents: 1000, stock: 40 }));
+        await add({ productId: lamp._id, quantity: 20 });
+        await add({ productId: rug._id, quantity: 20 });
+
+        const out = await add({ productId: vase._id, quantity: 10 });
+
+        expect(out.response.result.itemCount).toBe(50);
+        await expect(add({ productId: mug._id })).rejects.toMatchObject({ status: 400, description: 'a cart holds at most 50 items' });
+        expect((await get()).response.result).toEqual(out.response.result);
+    });
+
+    it('keeps the per-line limit of 20 in a cart that is far below 50 units', async () => {
+        const { add, get, tote } = build();
+        await add({ productId: tote._id, quantity: 15 });
+
+        await expect(add({ productId: tote._id, quantity: 6 })).rejects.toMatchObject({ status: 400, description: 'at most 20 of one product per cart' });
+        await expect(add({ productId: tote._id, quantity: 21 })).rejects.toMatchObject({ status: 400, description: expect.stringMatching(/quantity/) });
+
+        expect((await get()).response.result.itemCount).toBe(15);
+        expect((await add({ productId: tote._id, quantity: 5 })).response.result.itemCount).toBe(20);
+    });
 });
 
 describe('cart/remove_item', () => {
