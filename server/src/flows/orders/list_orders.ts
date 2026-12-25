@@ -7,9 +7,10 @@
  * ║                                (Authorization: Bearer <session token>)   ║
  * ║                                                                          ║
  * ║  ACTIONS:                                                                ║
- * ║    • requireSession         bearer session token → data.customer         ║
  * ║    • parseOrderQuery        query string → data.input via `input`        ║
- * ║    • queryOrders            the customer's orders, newest first, paged   ║
+ * ║    • queryOrders            orders, newest first, paged (the customer's  ║
+ * ║                             when data.customer is set)                   ║
+ * ║    • requireSession         bearer session token → data.customer         ║
  * ║    • formatOrders           one page, shaped by the `output` schema      ║
  * ║                                                                          ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
@@ -61,9 +62,9 @@ export const output = z.object({
 });
 
 export default [
-    requireSession,
     parseOrderQuery,
     queryOrders,
+    requireSession,
     formatOrders,
 ];
 
@@ -73,9 +74,9 @@ function parseOrderQuery(data: { query?: Record<string, string> }) {
     return { ...data, input: parseInput(input, data.query ?? {}) };
 }
 
-async function queryOrders(data: { customer: CustomerResponse; input: OrderQuery }, unsafe: Pick<Unsafe, 'models'>) {
+async function queryOrders(data: { customer?: CustomerResponse; input: OrderQuery }, unsafe: Pick<Unsafe, 'models'>) {
     const { page, limit } = data.input;
-    const filter = { customerId: data.customer._id };
+    const filter = data.customer ? { customerId: data.customer._id } : {};
 
     const [documents, total] = await Promise.all([
         unsafe.models.Order.find(filter).sort({ createdAt: -1 }).skip(skipFor(page, limit)).limit(limit),
