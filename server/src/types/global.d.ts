@@ -1,0 +1,16 @@
+declare namespace NodeJS {
+    interface ProcessEnv {
+        PORT?: string;
+        NODE_ENV?: 'local' | 'development' | 'production' | string;
+        LOG_LEVEL?: string;
+        CORS_ORIGINS?: string;
+
+        MONGODB_URI?: string;
+
+        FIREBASE_PROJECT_ID?: string;
+        FIREBASE_CLIENT_EMAIL?: string;
+        FIREBASE_PRIVATE_KEY?: string;
+        GOOGLE_APPLICATION_CREDENTIALS?: string;
+
+    }
+}

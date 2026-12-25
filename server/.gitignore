@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.local
+logs
+*.log
+coverage
+temp
+.DS_Store
+
+# The built client lands in dist/spa (see scripts/build.mjs), covered by `dist` above.
+# static/index.html is a tracked placeholder: http-trigger falls back to it for every unmatched
+# GET while there is no client build, and without a file there the request hangs. No build
+# writes to static/.

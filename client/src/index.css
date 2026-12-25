@@ -1,0 +1,30 @@
+/*
+ * Design tokens: generated from src/tokens/tokens.json (`npm run tokens`). Every colour in the app
+ * resolves through one of those variables via the Tailwind theme. Never hard-code a colour here
+ * or in a component.
+ */
+@import './tokens/tokens.gen.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* Respect the notch/home-indicator on native builds (viewport-fit=cover in index.html). */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  /*
+   * Logical properties (ms-/me-, ps-/pe-, text-start/end) flip automatically with dir="rtl",
+   * which i18n/config.ts sets on <html>. Prefer them over left/right utilities.
+   */
+  html[dir='rtl'] {
+    direction: rtl;
+  }
+}

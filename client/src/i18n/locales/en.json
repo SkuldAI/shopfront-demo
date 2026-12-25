@@ -1,0 +1,153 @@
+{
+  "app": {
+    "name": "Shopfront",
+    "loading": "Loading…"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Create an account",
+    "signOut": "Sign out",
+    "signInPrompt": "Sign in to buy and to see your orders.",
+    "signUpPrompt": "An account keeps your cart and your orders.",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "signingIn": "Signing in…",
+    "signingUp": "Creating your account…",
+    "welcome": "Welcome, {{name}}",
+    "signedOut": "You are signed out",
+    "signInFirst": "Sign in to continue",
+    "errors": {
+      "emailRequired": "Enter your email",
+      "passwordRequired": "Enter your password",
+      "emailInvalid": "Enter a valid email",
+      "passwordShort": "Use at least 8 characters",
+      "invalidCredentials": "Wrong email or password",
+      "emailTaken": "An account with this email already exists",
+      "invalidInput": "Check the details you entered",
+      "failed": "That did not work. Please try again."
+    }
+  },
+  "nav": {
+    "catalogue": "Catalogue",
+    "cart": "Cart",
+    "orders": "Orders"
+  },
+  "catalogue": {
+    "title": "Catalogue",
+    "search": "Search",
+    "searching": "Searching…",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Tea, mugs, …",
+    "clearSearch": "Clear",
+    "searchFailed": "The search did not work. Please try again.",
+    "empty": "No products yet",
+    "noResults": "No products match \"{{query}}\"",
+    "noResultsHint": "Try another word, or clear the search.",
+    "details": "Details",
+    "detailsOf": "Details of {{name}}",
+    "buy": "Buy",
+    "buyNamed": "Buy {{name}}",
+    "outOfStock": "Out of stock",
+    "inStock": "{{count}} in stock",
+    "quantity": "Quantity",
+    "back": "Back to the catalogue"
+  },
+  "cart": {
+    "title": "Your cart",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "quantityAt": "{{quantity}} × {{price}}",
+    "add": "Add to cart",
+    "adding": "Adding…",
+    "added": "Added to your cart",
+    "view": "View cart",
+    "removeNamed": "Remove {{name}}",
+    "removed": "Removed from your cart",
+    "checkout": "Checkout",
+    "empty": "Your cart is empty",
+    "emptyDescription": "Add a product to get started.",
+    "continueShopping": "Continue shopping",
+    "errors": {
+      "outOfStock": "Not enough of this product is in stock",
+      "limit": "You cannot add more of this product",
+      "notFound": "That item is no longer in your cart",
+      "failed": "Your cart could not be updated. Please try again."
+    }
+  },
+  "discount": {
+    "label": "Discount code",
+    "placeholder": "WELCOME10",
+    "apply": "Apply",
+    "applying": "Applying…",
+    "applied": "Discount code {{code}} applied",
+    "appliedCode": "Code {{code}} applied",
+    "remove": "Remove",
+    "removed": "Discount code removed",
+    "errors": {
+      "invalid": "This discount code is not valid",
+      "notYetValid": "This discount code is not valid yet",
+      "expired": "This discount code has expired",
+      "exhausted": "This discount code has been used up",
+      "minSubtotal": "Your cart is below the minimum for this discount code",
+      "failed": "The discount code could not be checked. Please try again."
+    }
+  },
+  "totals": {
+    "subtotal": "Subtotal",
+    "discount": "Discount ({{code}})",
+    "cartTotal": "Cart total",
+    "beforeShippingAndTax": "Total before shipping and tax",
+    "shipping": "Shipping",
+    "tax": "Tax",
+    "total": "Total",
+    "shippingAndTaxLater": "Shipping and tax are added at checkout.",
+    "shippingAndTaxAtOrder": "Shipping and tax are added when you place the order."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "summary": "Order summary",
+    "placeOrder": "Place order",
+    "placing": "Placing your order…",
+    "placed": "Your order is placed",
+    "emptyDescription": "There is nothing to check out.",
+    "errors": {
+      "stockChanged": "The stock of a product changed. Review your cart.",
+      "emptyCart": "Your cart is empty",
+      "failed": "Your order could not be placed. Check your orders before trying again."
+    }
+  },
+  "orders": {
+    "title": "Your orders",
+    "orderTitle": "Order",
+    "orderOf": "Order of {{date}}",
+    "empty": "No orders yet",
+    "emptyDescription": "Orders you place appear here.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "view": "View",
+    "viewOrderOf": "View the order of {{date}}",
+    "noLongerSold": "No longer sold",
+    "discountApplied": "Discount code {{code}} took {{amount}} off this order.",
+    "status": {
+      "pending": "Awaiting payment",
+      "paid": "Paid",
+      "failed": "Payment failed"
+    },
+    "statusHint": {
+      "pending": "We are waiting for the payment to be confirmed.",
+      "paid": "The payment is confirmed.",
+      "failed": "The payment did not go through; nothing was charged."
+    }
+  },
+  "common": {
+    "retry": "Retry",
+    "back": "Back",
+    "language": "Language",
+    "error": "Something went wrong",
+    "cancel": "Cancel",
+    "delete": "Delete"
+  }
+}

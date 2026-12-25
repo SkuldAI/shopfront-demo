@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>flows-boilerplate — server</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: Canvas;
+      color: CanvasText;
+    }
+    main { max-width: 34rem; padding: 2rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 .75rem; }
+    p { margin: 0 0 1rem; opacity: .8; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .875em;
+      padding: .1em .35em;
+      border-radius: .25rem;
+      background: color-mix(in srgb, CanvasText 10%, transparent);
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>The API is running. The client has not been built yet.</h1>
+    <p>
+      This placeholder in <code>server/static/</code> is what the server shows while there is no
+      client build. http-trigger falls back to <code>index.html</code> for any GET without a matching
+      <code>/api/</code> route, so this file also keeps unknown routes from hanging. No build writes
+      to this folder.
+    </p>
+    <p>
+      Build everything with <code>npm run build</code> from the repo root (the client lands in
+      <code>server/dist/spa</code>, which <code>npm start</code> serves instead of this page), or run
+      both dev servers with <code>npm run dev</code> and use the client on
+      <code>http://localhost:8080</code>.
+    </p>
+    <p>Health check: <code>GET /api/health</code></p>
+  </main>
+</body>
+
+</html>

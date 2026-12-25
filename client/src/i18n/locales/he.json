@@ -1,0 +1,153 @@
+{
+  "app": {
+    "name": "Shopfront",
+    "loading": "טוען…"
+  },
+  "auth": {
+    "signIn": "התחברות",
+    "signUp": "יצירת חשבון",
+    "signOut": "התנתקות",
+    "signInPrompt": "התחברו כדי לקנות ולראות את ההזמנות שלכם.",
+    "signUpPrompt": "חשבון שומר את העגלה ואת ההזמנות שלכם.",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "name": "שם",
+    "noAccount": "חדשים כאן?",
+    "haveAccount": "כבר יש לכם חשבון?",
+    "signingIn": "מתחברים…",
+    "signingUp": "יוצרים את החשבון…",
+    "welcome": "ברוכים הבאים, {{name}}",
+    "signedOut": "התנתקתם",
+    "signInFirst": "התחברו כדי להמשיך",
+    "errors": {
+      "emailRequired": "הזינו אימייל",
+      "passwordRequired": "הזינו סיסמה",
+      "emailInvalid": "הזינו אימייל תקין",
+      "passwordShort": "לפחות 8 תווים",
+      "invalidCredentials": "אימייל או סיסמה שגויים",
+      "emailTaken": "כבר קיים חשבון עם האימייל הזה",
+      "invalidInput": "בדקו את הפרטים שהזנתם",
+      "failed": "זה לא הצליח. נסו שוב."
+    }
+  },
+  "nav": {
+    "catalogue": "קטלוג",
+    "cart": "עגלה",
+    "orders": "הזמנות"
+  },
+  "catalogue": {
+    "title": "קטלוג",
+    "search": "חיפוש",
+    "searching": "מחפשים…",
+    "searchLabel": "חיפוש מוצרים",
+    "searchPlaceholder": "תה, ספלים, …",
+    "clearSearch": "ניקוי",
+    "searchFailed": "החיפוש לא הצליח. נסו שוב.",
+    "empty": "אין עדיין מוצרים",
+    "noResults": "אין מוצרים שמתאימים ל-\"{{query}}\"",
+    "noResultsHint": "נסו מילה אחרת, או נקו את החיפוש.",
+    "details": "פרטים",
+    "detailsOf": "פרטים על {{name}}",
+    "buy": "קנייה",
+    "buyNamed": "קניית {{name}}",
+    "outOfStock": "אזל מהמלאי",
+    "inStock": "{{count}} במלאי",
+    "quantity": "כמות",
+    "back": "חזרה לקטלוג"
+  },
+  "cart": {
+    "title": "העגלה שלכם",
+    "items_one": "פריט {{count}}",
+    "items_other": "{{count}} פריטים",
+    "quantityAt": "{{quantity}} × {{price}}",
+    "add": "הוספה לעגלה",
+    "adding": "מוסיפים…",
+    "added": "נוסף לעגלה",
+    "view": "לעגלה",
+    "removeNamed": "הסרת {{name}}",
+    "removed": "הוסר מהעגלה",
+    "checkout": "לתשלום",
+    "empty": "העגלה ריקה",
+    "emptyDescription": "הוסיפו מוצר כדי להתחיל.",
+    "continueShopping": "המשך קנייה",
+    "errors": {
+      "outOfStock": "אין מספיק מהמוצר הזה במלאי",
+      "limit": "אי אפשר להוסיף עוד מהמוצר הזה",
+      "notFound": "הפריט כבר לא בעגלה",
+      "failed": "לא הצלחנו לעדכן את העגלה. נסו שוב."
+    }
+  },
+  "discount": {
+    "label": "קוד הנחה",
+    "placeholder": "WELCOME10",
+    "apply": "החלה",
+    "applying": "מחילים…",
+    "applied": "קוד ההנחה {{code}} הוחל",
+    "appliedCode": "הקוד {{code}} הוחל",
+    "remove": "הסרה",
+    "removed": "קוד ההנחה הוסר",
+    "errors": {
+      "invalid": "קוד ההנחה אינו תקין",
+      "notYetValid": "קוד ההנחה עדיין לא בתוקף",
+      "expired": "תוקף קוד ההנחה פג",
+      "exhausted": "קוד ההנחה נוצל עד תום",
+      "minSubtotal": "סכום העגלה נמוך מהמינימום לקוד ההנחה הזה",
+      "failed": "לא הצלחנו לבדוק את קוד ההנחה. נסו שוב."
+    }
+  },
+  "totals": {
+    "subtotal": "סכום ביניים",
+    "discount": "הנחה ({{code}})",
+    "cartTotal": "סך העגלה",
+    "beforeShippingAndTax": "סך הכול לפני משלוח ומס",
+    "shipping": "משלוח",
+    "tax": "מס",
+    "total": "סך הכול",
+    "shippingAndTaxLater": "משלוח ומס מתווספים בשלב התשלום.",
+    "shippingAndTaxAtOrder": "משלוח ומס מתווספים כשמבצעים את ההזמנה."
+  },
+  "checkout": {
+    "title": "תשלום",
+    "summary": "סיכום ההזמנה",
+    "placeOrder": "ביצוע הזמנה",
+    "placing": "מבצעים את ההזמנה…",
+    "placed": "ההזמנה בוצעה",
+    "emptyDescription": "אין מה לשלם עליו.",
+    "errors": {
+      "stockChanged": "המלאי של אחד המוצרים השתנה. בדקו את העגלה.",
+      "emptyCart": "העגלה ריקה",
+      "failed": "לא הצלחנו לבצע את ההזמנה. בדקו את ההזמנות שלכם לפני שתנסו שוב."
+    }
+  },
+  "orders": {
+    "title": "ההזמנות שלכם",
+    "orderTitle": "הזמנה",
+    "orderOf": "הזמנה מתאריך {{date}}",
+    "empty": "אין עדיין הזמנות",
+    "emptyDescription": "הזמנות שתבצעו יופיעו כאן.",
+    "itemCount_one": "פריט {{count}}",
+    "itemCount_other": "{{count}} פריטים",
+    "view": "צפייה",
+    "viewOrderOf": "צפייה בהזמנה מתאריך {{date}}",
+    "noLongerSold": "כבר לא נמכר",
+    "discountApplied": "קוד ההנחה {{code}} הוריד {{amount}} מההזמנה הזו.",
+    "status": {
+      "pending": "ממתינה לתשלום",
+      "paid": "שולמה",
+      "failed": "התשלום נכשל"
+    },
+    "statusHint": {
+      "pending": "אנחנו ממתינים לאישור התשלום.",
+      "paid": "התשלום אושר.",
+      "failed": "התשלום לא עבר; לא חויבתם."
+    }
+  },
+  "common": {
+    "retry": "נסו שוב",
+    "back": "חזרה",
+    "language": "שפה",
+    "error": "משהו השתבש",
+    "cancel": "ביטול",
+    "delete": "מחיקה"
+  }
+}

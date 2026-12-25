@@ -1,0 +1,33 @@
+{
+  "name": "flows-boilerplate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo starter: @skuldai/flows action-pipeline server + Vite/React/Capacitor client",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "node scripts/build.mjs",
+    "start": "npm --prefix server start",
+    "mobile": "node scripts/mobile.mjs",
+    "lint": "npm --prefix client run lint",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "seed": "node scripts/run-in-server.mjs db/seed.ts",
+    "migrate": "node scripts/run-in-server.mjs db/migrate.ts",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "contracts": "npm --prefix server run contracts",
+    "contracts:check": "npm --prefix server run contracts:check",
+    "events": "npm --prefix client run events",
+    "events:check": "npm --prefix client run events:check",
+    "size": "npm --prefix client run size",
+    "tokens": "npm --prefix client run tokens",
+    "tokens:check": "npm --prefix client run tokens:check",
+    "screens:capture": "node scripts/screens-capture.mjs"
+  }
+}
